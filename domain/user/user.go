@@ -4,12 +4,9 @@ import "github.com/thiago619/oak-blog/domain/vo"
 
 type User struct {
 	Name     vo.Name
-	Username string
+	Username vo.Username
 }
 
-func NewUser(username string, name vo.Name) (User, error) {
-	if username == "" {
-		return User{}, ErrInvalidUserName
-	}
+func NewUser(username vo.Username, name vo.Name) (User, error) {
 	return User{Name: name, Username: username}, nil
 }

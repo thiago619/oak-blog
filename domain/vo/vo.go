@@ -32,3 +32,12 @@ func isForbiddenRune(r rune) bool {
 	}
 	return false
 }
+
+func isAlphanumericLowercase(r rune) bool {
+
+	if !((r >= 'a' && r <= 'z') || (r >= '0' && r <= '9')) {
+		return false
+	}
+
+	return true
+}
