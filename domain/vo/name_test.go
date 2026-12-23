@@ -42,6 +42,11 @@ func TestNewName(t *testing.T) {
 			input:   "A really big string that is suppossed to be a name and have a total of fifty characters, obvious is a invalid name and it not be allowed and I keep writing to garantee more than fifty characters, but now I remember of Lorem Ipsum, too late",
 			wantErr: true,
 		},
+		{
+			name:    "Rejects control characters",
+			input:   "Alan\x00Turing",
+			wantErr: true,
+		},
 	}
 
 	for _, test := range tests {
